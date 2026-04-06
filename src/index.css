@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Inter:wght@300;400;500;600&family=Rajdhani:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-gothic: "Cinzel Decorative", serif;
+  --font-tech: "Rajdhani", sans-serif;
+
+  --color-zhes-black: #0a0a0a;
+  --color-zhes-dark: #111111;
+  --color-zhes-red: #8b0000;
+  --color-zhes-red-light: #ff1a1a;
+  --color-zhes-purple: #4a004a;
+  --color-zhes-neon: #ff003c;
+}
+
+@layer base {
+  body {
+    @apply bg-zhes-black text-gray-300 font-sans overflow-x-hidden cursor-none;
+    background-image: radial-gradient(circle at 50% 0%, #1a0000 0%, #0a0a0a 70%);
+  }
+  
+  a, button, [role="button"], input, textarea, select {
+    @apply cursor-none;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-gothic text-white;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-black/40 backdrop-blur-md border border-white/10 shadow-[0_0_15px_rgba(139,0,0,0.2)];
+  }
+  
+  .neon-text {
+    text-shadow: 0 0 10px rgba(255, 26, 26, 0.8), 0 0 20px rgba(255, 26, 26, 0.4);
+  }
+  
+  .neon-border {
+    box-shadow: 0 0 10px rgba(255, 26, 26, 0.5), inset 0 0 10px rgba(255, 26, 26, 0.2);
+  }
+  
+  .hover-neon {
+    @apply transition-all duration-300;
+  }
+  
+  .hover-neon:hover {
+    @apply border-zhes-red-light shadow-[0_0_20px_rgba(255,26,26,0.6)];
+  }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-100%); }
+}
+
+.animate-\\[marquee_20s_linear_infinite\\] {
+  animation: marquee 20s linear infinite;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+::-webkit-scrollbar-thumb {
+  background: #8b0000;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ff1a1a;
+}
+
